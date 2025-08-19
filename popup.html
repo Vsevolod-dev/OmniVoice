@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OmniVoice</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 14px; width: 260px; }
+      .mic { width: 64px; height: 64px; border-radius: 50%; border: none; cursor: pointer; font-size: 24px; }
+      .mic.idle { background: #eee; }
+      .mic.rec { background: #f66; animation: pulse 1.2s infinite; }
+      @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,0,0,0.4);} 70% { box-shadow: 0 0 0 12px rgba(255,0,0,0);} 100% { box-shadow: 0 0 0 0 rgba(255,0,0,0);} }
+      .row { display:flex; gap:8px; align-items:center; }
+      .status { margin-top: 10px; color:#555; font-size: 12px; min-height: 1.2em; }
+      .result { margin-top: 8px; font-size: 13px; white-space: pre-wrap; }
+      .actions { margin-top: 10px; display:flex; gap:8px; }
+      button.secondary { padding: 6px 10px; }
+      label { display:flex; gap:6px; align-items:center; font-size: 12px; color:#333; }
+    </style>
+  </head>
+  <body>
+    <div class="row">
+      <button id="micBtn" class="mic idle" title="Нажмите, чтобы говорить">🎤</button>
+      <div>
+        <div><strong>Voice → Search</strong></div>
+        <!-- <label><input type="checkbox" id="insertMode" /> Вставлять в поле на странице</label> -->
+      </div>
+    </div>
+
+    <div class="status" id="status"></div>
+    <div class="result" id="result"></div>
+
+    <div class="actions">
+      <button id="searchBtn" class="secondary">Искать</button>
+      <button id="copyBtn" class="secondary">Копировать</button>
+      <button id="insertBtn" class="secondary">Вставить</button>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
